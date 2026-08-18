@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kage Official Store — MLBB Top Up</title>
+
+<style>
+:root{
+  --bg:#08050d;
+  --card:#130b20;
+  --purple:#8b5cf6;
+  --purple2:#6d28d9;
+  --light:#a78bfa;
+  --white:#fff;
+  --gray:#aaa5b5;
+  --green:#34d399;
+  --red:#ef4444;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI',sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:
+    radial-gradient(circle at 50% -10%,#241044 0%,#08050d 45%);
+  color:var(--white);
+  min-height:100vh;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND PARTICLES
+========================= */
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(139,92,246,.18) 1px,transparent 1px);
+  background-size:45px 45px;
+  animation:bgMove 18s linear infinite;
+  opacity:.35;
+  z-index:-1;
+}
+
+@keyframes bgMove{
+  from{transform:translateY(0)}
+  to{transform:translateY(45px)}
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  padding:16px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:rgba(10,6,18,.88);
+  backdrop-filter:blur(15px);
+
+  border-bottom:1px solid rgba(139,92,246,.35);
+
+  animation:headerDrop .7s ease;
+}
+
+@keyframes headerDrop{
+  from{
+    transform:translateY(-100%);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0);
+    opacity:1;
+  }
+}
+
+.brand-logo{
+  font-size:1.45rem;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  white-space:nowrap;
+
+  animation:logoGlow 3s ease-in-out infinite;
+}
+
+.brand-logo span{
+  color:var(--purple);
+}
+
+@keyframes logoGlow{
+  0%,100%{
+    text-shadow:0 0 0 transparent;
+  }
+  50%{
+    text-shadow:
+      0 0 12px rgba(139,92,246,.8),
+      0 0 25px rgba(109,40,217,.45);
+  }
+}
+
+.nav-links{
+  display:flex;
+  gap:22px;
+}
+
+.nav-links a{
+  color:#b7b0c5;
+  text-decoration:none;
+  font-weight:600;
+  transition:.25s;
+}
+
+.nav-links a:hover{
+  color:white;
+  text-shadow:0 0 10px var(--purple);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  text-align:center;
+  padding:75px 20px 60px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(109,40,217,.4),
+      transparent 65%
+    );
+
+  animation:heroFade 1s ease;
+}
+
+@keyframes heroFade{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.hero h1{
+  font-size:clamp(2rem,6vw,3.2rem);
+  margin-bottom:14px;
+
+  background:linear-gradient(
+    90deg,
+    #fff,
+    #a78bfa,
+    #fff
+  );
+
+  background-size:200%;
+  -webkit-background-clip:text;
+  color:transparent;
+
+  animation:textShine 4s linear infinite;
+}
+
+@keyframes textShine{
+  from{background-position:0%}
+  to{background-position:200%}
+}
+
+.hero p{
+  max-width:650px;
+  margin:0 auto 28px;
+  color:var(--gray);
+}
+
+.hero-btn{
+  display:inline-block;
+  padding:13px 30px;
+
+  background:linear-gradient(
+    135deg,
+    var(--purple),
+    var(--purple2)
+  );
+
+  color:white;
+  text-decoration:none;
+  font-weight:800;
+
+  border-radius:9px;
+
+  box-shadow:
+    0 0 20px rgba(139,92,246,.25);
+
+  transition:.25s;
+}
+
+.hero-btn:hover{
+  transform:translateY(-4px) scale(1.03);
+
+  box-shadow:
+    0 0 30px rgba(139,92,246,.55);
+}
+
+/* =========================
+   PACKAGES
+========================= */
+
+.packages-container{
+  max-width:1100px;
+  margin:25px auto;
+  padding:0 20px;
+}
+
+.packages-heading{
+  text-align:center;
+  margin-bottom:30px;
+  font-size:1.7rem;
+}
+
+.category-title{
+  color:var(--light);
+  font-size:1.4rem;
+  font-weight:800;
+
+  margin:40px 0 18px;
+  padding-bottom:8px;
+
+  border-bottom:2px solid rgba(139,92,246,.35);
+
+  position:relative;
+}
+
+.category-title::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-2px;
+  width:28%;
+  height:3px;
+
+  background:var(--purple);
+
+  box-shadow:
+    0 0 10px var(--purple);
+
+  animation:linePulse 2s ease-in-out infinite;
+}
+
+@keyframes linePulse{
+  0%,100%{width:28%}
+  50%{width:42%}
+}
+
+.grid-packs{
+  display:grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.pack-card{
+  position:relative;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(24,13,38,.98),
+      rgba(14,8,23,.98)
+    );
+
+  border:1px solid rgba(109,40,217,.65);
+
+  border-radius:18px;
+
+  padding:20px 18px;
+
+  text-align:center;
+
+  overflow:hidden;
+
+  transition:
+    transform .3s,
+    box-shadow .3s,
+    border-color .3s;
+
+  animation:cardAppear .7s ease both;
+}
+
+.pack-card::before{
+  content:"";
+  position:absolute;
+
+  width:100px;
+  height:100px;
+
+  top:-50px;
+  left:-50px;
+
+  background:rgba(139,92,246,.22);
+
+  filter:blur(35px);
+
+  transition:.4s;
+}
+
+.pack-card:hover{
+  transform:
+    translateY(-8px)
+    scale(1.02);
+
+  border-color:var(--purple);
+
+  box-shadow:
+    0 12px 35px rgba(109,40,217,.25),
+    0 0 18px rgba(139,92,246,.12);
+}
+
+.pack-card:hover::before{
+  transform:translate(100px,100px);
+}
+
+@keyframes cardAppear{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* =========================
+   PRODUCT IMAGE
+========================= */
+
+.product-image{
+  width:115px;
+  height:115px;
+
+  object-fit:contain;
+
+  display:block;
+
+  margin:3px auto 12px;
+
+  filter:
+    drop-shadow(0 0 8px rgba(139,92,246,.25));
+
+  transition:
+    transform .35s,
+    filter .35s;
+}
+
+.pack-card:hover .product-image{
+  transform:
+    translateY(-5px)
+    scale(1.08);
+
+  filter:
+    drop-shadow(0 0 15px rgba(139,92,246,.55));
+}
+
+.pack-diamonds{
+  font-size:1.05rem;
+  font-weight:800;
+  margin:8px 0 10px;
+}
+
+.pack-badge{
+  display:inline-block;
+
+  font-size:.72rem;
+
+  color:var(--light);
+
+  background:rgba(139,92,246,.1);
+
+  border:1px solid rgba(139,92,246,.25);
+
+  padding:3px 9px;
+
+  border-radius:20px;
+}
+
+.pack-price{
+  font-size:1.12rem;
+  font-weight:900;
+
+  color:var(--green);
+
+  margin-bottom:15px;
+
+  text-shadow:
+    0 0 10px rgba(52,211,153,.15);
+}
+
+/* =========================
+   BUY BUTTON
+========================= */
+
+.btn-buy{
+  width:100%;
+
+  border:none;
+
+  padding:11px 0;
+
+  border-radius:9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #8b5cf6,
+      #6d28d9
+    );
+
+  color:white;
+
+  font-weight:900;
+
+  cursor:pointer;
+
+  transition:.25s;
+
+  box-shadow:
+    0 5px 15px rgba(109,40,217,.2);
+}
+
+.btn-buy:hover{
+  transform:
+    translateY(-3px);
+
+  box-shadow:
+    0 8px 25px rgba(139,92,246,.45);
+}
+
+.btn-buy:active{
+  transform:scale(.96);
+}
+
+/* =========================
+   MODALS
+========================= */
+
+.modal-overlay{
+  position:fixed;
+  inset:0;
+
+  display:none;
+
+  justify-content:center;
+  align-items:center;
+
+  background:rgba(0,0,0,.82);
+
+  backdrop-filter:blur(10px);
+
+  z-index:1000;
+
+  padding:20px;
+}
+
+.modal{
+  position:relative;
+
+  width:100%;
+  max-width:440px;
+  max-height:90vh;
+
+  overflow-y:auto;
+
+  padding:25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #180d28,
+      #0e0818
+    );
+
+  border:
+    1px solid var(--purple);
+
+  border-radius:18px;
+
+  box-shadow:
+    0 0 50px rgba(109,40,217,.35);
+
+  animation:modalIn .3s ease;
+}
+
+@keyframes modalIn{
+  from{
+    opacity:0;
+    transform:scale(.9) translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:scale(1) translateY(0);
+  }
+}
+
+.modal-close{
+  position:absolute;
+  top:12px;
+  right:15px;
+
+  background:none;
+  border:none;
+
+  color:#aaa;
+
+  font-size:1.7rem;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.modal-close:hover{
+  color:white;
+  transform:rotate(90deg);
+}
+
+.modal h3{
+  font-size:1.35rem;
+  margin-bottom:12px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form-group{
+  margin-bottom:13px;
+}
+
+.form-group label{
+  display:block;
+
+  font-size:.82rem;
+
+  margin-bottom:5px;
+
+  color:#d5d0dc;
+}
+
+.form-group input{
+  width:100%;
+
+  padding:11px;
+
+  border-radius:8px;
+
+  border:1px solid #32155e;
+
+  background:#090611;
+
+  color:white;
+
+  outline:none;
+
+  transition:.2s;
+}
+
+.form-group input:focus{
+  border-color:var(--purple);
+
+  box-shadow:
+    0 0 12px rgba(139,92,246,.2);
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{
+  -webkit-appearance:none;
+  margin:0;
+}
+
+input[type=number]{
+  -moz-appearance:textfield;
+}
+
+/* =========================
+   WARNING
+========================= */
+
+.id-warning{
+  margin-top:10px;
+  padding:11px;
+
+  border:1px solid var(--red);
+
+  border-radius:8px;
+
+  background:rgba(239,68,68,.08);
+
+  color:#fca5a5;
+
+  font-size:.78rem;
+
+  line-height:1.5;
+
+  box-shadow:
+    0 0 12px rgba(239,68,68,.08);
+
+  animation:warningPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes warningPulse{
+  0%,100%{
+    box-shadow:0 0 5px rgba(239,68,68,.08);
+  }
+  50%{
+    box-shadow:0 0 15px rgba(239,68,68,.2);
+  }
+}
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.action-btn{
+  width:100%;
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:8px;
+
+  font-weight:900;
+
+  cursor:pointer;
+
+  margin-top:9px;
+
+  transition:.25s;
+}
+
+.btn-primary{
+  background:
+    linear-gradient(
+      135deg,
+      var(--purple),
+      var(--purple2)
+    );
+
+  color:white;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 7px 20px rgba(139,92,246,.3);
+}
+
+.btn-secondary{
+  background:#e1306c;
+
+  color:white;
+
+  text-align:center;
+
+  display:block;
+
+  text-decoration:none;
+}
+
+.btn-secondary:hover{
+  background:#c91f58;
+  transform:translateY(-2px);
+}
+
+/* =========================
+   QR
+========================= */
+
+.qr-container{
+  text-align:center;
+
+  margin:15px 0;
+}
+
+.qr-container img{
+  width:170px;
+  height:170px;
+
+  object-fit:cover;
+
+  border-radius:10px;
+
+  border:2px solid var(--purple);
+
+  box-shadow:
+    0 0 20px rgba(139,92,246,.25);
+}
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload-box{
+  border:
+    2px dashed var(--purple);
+
+  border-radius:9px;
+
+  padding:15px;
+
+  text-align:center;
+
+  background:#090611;
+
+  cursor:pointer;
+
+  margin:15px 0 10px;
+
+  transition:.25s;
+}
+
+.upload-box:hover{
+  background:rgba(139,92,246,.06);
+
+  transform:scale(1.01);
+}
+
+.upload-box input{
+  display:none;
+}
+
+.upload-icon{
+  font-size:1.5rem;
+}
+
+.upload-text{
+  font-size:.82rem;
+  color:var(--gray);
+}
+
+.preview-img{
+  width:100%;
+  max-height:160px;
+
+  object-fit:contain;
+
+  border-radius:7px;
+
+  margin-top:10px;
+
+  display:none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  margin-top:70px;
+
+  padding:45px 20px;
+
+  text-align:center;
+
+  color:#aaa5b5;
+
+  border-top:
+    1px solid rgba(139,92,246,.18);
+
+  background:rgba(8,5,13,.6);
+}
+
+footer strong{
+  color:#d8d0e2;
+  font-size:1rem;
+}
+
+footer p{
+  margin:5px;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+  header{
+    padding:14px 18px;
+  }
+
+  .brand-logo{
+    font-size:1rem;
+    letter-spacing:1.2px;
+  }
+
+  .nav-links{
+    gap:12px;
+  }
+
+  .nav-links a{
+    font-size:.78rem;
+  }
+
+  .hero{
+    padding:55px 18px 45px;
+  }
+
+  .hero h1{
+    font-size:2rem;
+  }
+
+  .packages-container{
+    padding:0 14px;
+  }
+
+  .grid-packs{
+    grid-template-columns:
+      repeat(2,minmax(0,1fr));
+
+    gap:12px;
+  }
+
+  .pack-card{
+    padding:15px 10px;
+    border-radius:15px;
+  }
+
+  .product-image{
+    width:95px;
+    height:95px;
+  }
+
+  .pack-diamonds{
+    font-size:.88rem;
+  }
+
+  .pack-price{
+    font-size:.95rem;
+  }
+
+  .btn-buy{
+    font-size:.85rem;
+    padding:10px 4px;
+  }
+
+  .category-title{
+    font-size:1.2rem;
+  }
+}
+
+@media(max-width:360px){
+
+  .grid-packs{
+    grid-template-columns:1fr;
+  }
+
+  .product-image{
+    width:110px;
+    height:110px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+  <div class="brand-logo">
+    Kage<span>OfficialStore</span>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#packages">Packages</a>
+    <a href="#packages">Top Up</a>
+  </nav>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <h1>Welcome to Kage Official Store</h1>
+
+  <p>
+    Fast, secure and trusted Mobile Legends
+    diamond top-ups with direct UPI payments.
+  </p>
+
+  <a href="#packages" class="hero-btn">
+    Top Up Now
+  </a>
+
+</section>
+
+
+<!-- =========================
+     PACKAGES
+========================= -->
+
+<section class="packages-container" id="packages">
+
+<h2 class="packages-heading">
+  Choose Your Package
+</h2>
+
+
+<!-- =========================
+     SMALL PACKS
+========================= -->
+
+<div class="category-title">
+  Small Packs
+</div>
+
+<div class="grid-packs">
+
+  <div class="pack-card">
+    <span class="pack-badge">Starter</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="3 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      3 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹10 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('3 Diamonds',10)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Starter</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="5 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      5 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹15 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('5 Diamonds',15)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Basic</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="11 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      11 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹20 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('11 Diamonds',20)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Basic</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="22 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      22 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹40 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('22 Diamonds',40)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Value</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="28 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      28 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹57 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('28 Diamonds',57)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Value</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="44 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      44 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹77 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('44 Diamonds',77)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Popular</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="56 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      56 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹89 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('56 Diamonds',89)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Popular</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="86 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      86 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹129 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('86 Diamonds',129)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Best</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="112 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      112 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹169 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('112 Diamonds',169)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <span class="pack-badge">Best for events</span>
+
+    <img
+      class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="172 Diamonds"
+    >
+
+    <div class="pack-diamonds">
+      172 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹239 INR
+    </div>
+
+    <button
+      class="btn-buy"
+      onclick="openOrderModal('172 Diamonds',239)"
+    >
+      Buy Now
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     MEDIUM PACKS
+========================= -->
+
+<div class="category-title">
+  Medium Packs
+</div>
+
+<div class="grid-packs">
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="257 Diamonds">
+
+    <div class="pack-diamonds">
+      257 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹339 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('257 Diamonds',339)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="280 Diamonds">
+
+    <div class="pack-diamonds">
+      280 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹395 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('280 Diamonds',395)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="343 Diamonds">
+
+    <div class="pack-diamonds">
+      343 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹469 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('343 Diamonds',469)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="429 Diamonds">
+
+    <div class="pack-diamonds">
+      429 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹569 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('429 Diamonds',569)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="514 Diamonds">
+
+    <div class="pack-diamonds">
+      514 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹679 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('514 Diamonds',679)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="570 Diamonds">
+
+    <div class="pack-diamonds">
+      570 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹799 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('570 Diamonds',799)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="706 Diamonds">
+
+    <div class="pack-diamonds">
+      706 Diamonds
+    </div>
+
+    <div class="pack-price">
+      ₹899 INR
+      </div>
+
+</div>
+
+
+<!-- =========================
+     LARGE PACKS
+========================= -->
+
+<div class="category-title">
+  Large Packs
+</div>
+
+<div class="grid-packs">
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="1135 Diamonds">
+
+    <div class="pack-diamonds">1135 Diamonds</div>
+
+    <div class="pack-price">₹1450 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('1135 Diamonds',1450)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="1412 Diamonds">
+
+    <div class="pack-diamonds">1412 Diamonds</div>
+
+    <div class="pack-price">₹1759 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('1412 Diamonds',1759)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="2195 Diamonds">
+
+    <div class="pack-diamonds">2195 Diamonds</div>
+
+    <div class="pack-price">₹2679 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('2195 Diamonds',2679)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="2901 Diamonds">
+
+    <div class="pack-diamonds">2901 Diamonds</div>
+
+    <div class="pack-price">₹3479 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('2901 Diamonds',3479)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="3688 Diamonds">
+
+    <div class="pack-diamonds">3688 Diamonds</div>
+
+    <div class="pack-price">₹4389 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('3688 Diamonds',4389)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="5532 Diamonds">
+
+    <div class="pack-diamonds">5532 Diamonds</div>
+
+    <div class="pack-price">₹6579 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('5532 Diamonds',6579)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/HwDNQGd/1734510316-icon-3.png"
+      alt="9288 Diamonds">
+
+    <div class="pack-diamonds">9288 Diamonds</div>
+
+    <div class="pack-price">₹11288 INR</div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('9288 Diamonds',11288)">
+      Buy Now
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =========================
+     WEEKLY PASS
+========================= -->
+
+<div class="category-title">
+  Weekly Pass
+</div>
+
+<div class="grid-packs">
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/pv2YkZFx/ec9dd32c001ab51f4637a6d56b0e22e1.png"
+      alt="Weekly Pass">
+
+    <div class="pack-diamonds">
+      Weekly Pass x1
+    </div>
+
+    <div class="pack-price">
+      ₹145 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('Weekly Pass x1',145)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/pv2YkZFx/ec9dd32c001ab51f4637a6d56b0e22e1.png"
+      alt="Weekly Pass">
+
+    <div class="pack-diamonds">
+      Weekly Pass x2
+    </div>
+
+    <div class="pack-price">
+      ₹290 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('Weekly Pass x2',290)">
+      Buy Now
+    </button>
+  </div>
+
+
+  <div class="pack-card">
+    <img class="product-image"
+      src="https://i.ibb.co/pv2YkZFx/ec9dd32c001ab51f4637a6d56b0e22e1.png"
+      alt="Weekly Pass">
+
+    <div class="pack-diamonds">
+      Weekly Pass x3
+    </div>
+
+    <div class="pack-price">
+      ₹435 INR
+    </div>
+
+    <button class="btn-buy"
+      onclick="openOrderModal('Weekly Pass x3',435)">
+      Buy Now
+    </button>
+  </div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ORDER DETAILS MODAL
+========================= -->
+
+<div class="modal-overlay" id="detailsModal">
+
+  <div class="modal">
+
+    <button
+      class="modal-close"
+      onclick="closeModals()">
+      &times;
+    </button>
+
+    <h3>Order Details</h3>
+
+    <div class="form-group">
+
+      <label>Selected Package</label>
+
+      <input
+        type="text"
+        id="selectedPack"
+        readonly>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>Price</label>
+
+      <input
+        type="text"
+        id="selectedPrice"
+        readonly>
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>Player ID</label>
+
+      <input
+        type="number"
+        id="playerId"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        placeholder="e.g. 31316494">
+
+    </div>
+
+
+    <div class="form-group">
+
+      <label>Server ID (Zone ID)</label>
+
+      <input
+        type="number"
+        id="serverId"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        placeholder="e.g. 12065">
+
+    </div>
+
+
+    <div class="id-warning">
+
+      ⚠️ Double check your ID and Server before
+      continuing to avoid mistakes — incorrect
+      details may delay or misdirect your order.
+
+    </div>
+
+
+    <button
+      class="action-btn btn-primary"
+      onclick="proceedToPayment()">
+
+      Continue to Payment
+
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     PAYMENT MODAL
+========================= -->
+
+<div class="modal-overlay" id="paymentModal">
+
+  <div class="modal">
+
+    <button
+      class="modal-close"
+      onclick="closeModals()">
+
+      &times;
+
+    </button>
+
+
+    <h3>Scan & Pay</h3>
+
+    <p
+      style="
+        font-size:.85rem;
+        color:var(--gray);
+      ">
+
+      Scan QR with GPay, PhonePe, or Paytm.
+
+    </p>
+
+
+    <div class="qr-container">
+
+      <img
+        src="https://i.ibb.co/G4s0JBqQ/Screenshot-2026-08-18-14-34-52-67-4336b74596784d9a2aa81f87c2016f50.jpg"
+        alt="GPay UPI Payment QR Code">
+
+    </div>
+
+
+    <div
+      style="
+        font-size:.9rem;
+        margin-bottom:8px;
+        text-align:center;
+      ">
+
+      <p>
+
+        Pay:
+
+        <strong
+          id="payAmount"
+          style="color:var(--green);">
+        </strong>
+
+      </p>
+
+    </div>
+
+
+    <!-- SCREENSHOT UPLOAD -->
+
+    <div
+      class="upload-box"
+      onclick="
+        document
+        .getElementById('screenshotInput')
+        .click()
+      ">
+
+      <div class="upload-icon">
+        📤
+      </div>
+
+      <div
+        class="upload-text"
+        id="uploadLabel">
+
+        Click to upload payment screenshot
+
+      </div>
+
+
+      <input
+        type="file"
+        id="screenshotInput"
+        accept="image/*"
+        onchange="handleImageUpload(event)">
+
+
+      <img
+        id="previewImage"
+        class="preview-img"
+        alt="Payment Screenshot Preview">
+
+    </div>
+
+
+    <button
+      class="action-btn btn-primary"
+      onclick="copyMessage()">
+
+      📋 Copy Order Message
+
+    </button>
+
+
+    <a
+      class="action-btn btn-secondary"
+      href="https://www.instagram.com/kageofficial_mlbbstore"
+      target="_blank">
+
+      Open Instagram DM
+
+    </a>
+
+  </div>
+
+</div>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <p>
+    <strong>KAGE OFFICIAL STORE</strong>
+  </p>
+
+  <p>
+    Fast • Secure • Reliable
+  </p>
+
+  <p>
+    © 2026 Kage. All rights reserved.
+  </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+let currentPack = "";
+let currentPrice = 0;
+let formattedMessage = "";
+
+
+/* =========================
+   OPEN ORDER MODAL
+========================= */
+
+function openOrderModal(packName, price){
+
+  currentPack = packName;
+  currentPrice = price;
+
+  document.getElementById("selectedPack").value =
+    packName;
+
+  document.getElementById("selectedPrice").value =
+    "₹" + price + " INR";
+
+  document.getElementById("playerId").value = "";
+  document.getElementById("serverId").value = "";
+
+  document.getElementById("detailsModal").style.display =
+    "flex";
+
+}
+
+
+/* =========================
+   CLOSE MODALS
+========================= */
+
+function closeModals(){
+
+  document.getElementById("detailsModal").style.display =
+    "none";
+
+  document.getElementById("paymentModal").style.display =
+    "none";
+
+}
+
+
+/* =========================
+   PROCEED TO PAYMENT
+========================= */
+
+function proceedToPayment(){
+
+  const playerId =
+    document.getElementById("playerId").value.trim();
+
+  const serverId =
+    document.getElementById("serverId").value.trim();
+
+
+  if(
+    !playerId ||
+    !serverId ||
+    !/^\d+$/.test(playerId) ||
+    !/^\d+$/.test(serverId)
+  ){
+
+    alert(
+      "Please enter a valid numeric Player ID and Server ID."
+    );
+
+    return;
+
+  }
+
+
+  document.getElementById("payAmount").innerText =
+    "₹" + currentPrice + " INR";
+
+
+  formattedMessage =
+`Hello Kage,
+
+Package: ${currentPack}
+Price: ₹${currentPrice} INR
+
+Player ID: ${playerId}
+Server ID: ${serverId}
+
+Payment Completed.
+Screenshot attached.
+
+Please process my order.`;
+
+
+  document.getElementById("detailsModal").style.display =
+    "none";
+
+  document.getElementById("paymentModal").style.display =
+    "flex";
+
+}
+
+
+/* =========================
+   IMAGE UPLOAD
+========================= */
+
+function handleImageUpload(event){
+
+  const file =
+    event.target.files[0];
+
+  if(!file) return;
+
+
+  const reader =
+    new FileReader();
+
+
+  reader.onload =
+    function(e){
+
+      const preview =
+        document.getElementById("previewImage");
+
+      preview.src =
+        e.target.result;
+
+      preview.style.display =
+        "block";
+
+
+      document.getElementById("uploadLabel").innerText =
+        "✓ Screenshot Attached (" +
+        file.name +
+        ")";
+
+    };
+
+
+  reader.readAsDataURL(file);
+
+}
+
+
+/* =========================
+   COPY ORDER MESSAGE
+========================= */
+
+function copyMessage(){
+
+  if(!formattedMessage){
+
+    alert("Please enter your order details first.");
+
+    return;
+
+  }
+
+
+  navigator.clipboard
+    .writeText(formattedMessage)
+    .then(function(){
+
+      alert(
+        "Order details copied! Attach your payment screenshot and paste the message into Instagram DM."
+      );
+
+    })
+    .catch(function(){
+
+      alert(
+        "Could not copy automatically. Please copy the order details manually."
+      );
+
+    });
+
+}
+
+
+/* =========================
+   CLOSE WHEN CLICK OUTSIDE
+========================= */
+
+document.addEventListener(
+  "click",
+  function(e){
+
+    if(
+      e.target.classList.contains(
+        "modal-overlay"
+      )
+    ){
+
+      closeModals();
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+</html>
